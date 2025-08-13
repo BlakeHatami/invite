@@ -1,0 +1,645 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;!--</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Production‑ready birthday invitation landing page</p>
+<p class="p1"><span class="Apple-converted-space">  </span>-----------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>This self‑contained file includes HTML, CSS and JavaScript. The design</p>
+<p class="p1"><span class="Apple-converted-space">  </span>uses a floral pink fairy theme with subtle animations. All user‑visible</p>
+<p class="p1"><span class="Apple-converted-space">  </span>strings and event details come from the CONFIG object below, so you only</p>
+<p class="p1"><span class="Apple-converted-space">  </span>need to edit that section to customise the invitation. Comments marked</p>
+<p class="p1"><span class="Apple-converted-space">  </span>"EDIT HERE" highlight areas you may wish to change. For best results,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>save this file as invite.html and open it directly in a browser.</p>
+<p class="p1">--&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="utf-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- The title and meta description will be updated by the script based on CONFIG --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Birthday Invitation&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="description" content="You're invited to a very special celebration!"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Open Graph / Twitter Card metadata for social sharing --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta property="og:type" content="website"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta property="og:title" content="Birthday Invitation"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta property="og:description" content="You're invited to a very special celebration!"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta property="og:url" content=""&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta property="og:image" content=""&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="twitter:card" content="summary_large_image"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="twitter:title" content="Birthday Invitation"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="twitter:description" content="You're invited to a very special celebration!"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="twitter:image" content=""&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Import complementary Google Fonts: display serif for headings and clean sans for body --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/*</p>
+<p class="p1"><span class="Apple-converted-space">        </span>---------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Design tokens</p>
+<p class="p1"><span class="Apple-converted-space">        </span>---------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Colours are defined as CSS variables for easy theming. Edit these to</p>
+<p class="p1"><span class="Apple-converted-space">        </span>adjust the palette. Radii and shadows establish the soft, fairy‑like</p>
+<p class="p1"><span class="Apple-converted-space">        </span>feel. Spacing values control the rhythm across the layout. If you</p>
+<p class="p1"><span class="Apple-converted-space">        </span>prefer a different font pairing, change the --font‑* variables.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">      </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--pink-50: #fdf5f9;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--pink-100: #fdeef4;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--pink-200: #f9d6e3;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--pink-300: #f5bdd2;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--pink-400: #f1a3c0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--pink-500: #e37da3;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--rose-400: #d66da1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--rose-500: #b83280;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--white: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--gray-700: #4a4a4a;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--gray-900: #1f1f1f;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--radius-card: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--shadow-card: 0 6px 14px rgba(0, 0, 0, 0.08);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--font-display: 'Playfair Display', serif;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--font-body: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Global reset and typography */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>*, *::before, *::after { box-sizing: border-box; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-family: var(--font-body);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: var(--gray-900);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: linear-gradient(to bottom, var(--pink-50), var(--pink-100));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>line-height: 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>-webkit-font-smoothing: antialiased;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>h1, h2, h3 { font-family: var(--font-display); margin: 0 0 0.5rem; color: var(--rose-500); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>p { margin: 0 0 1rem; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a { color: var(--rose-500); text-decoration: none; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a:hover { text-decoration: underline; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Accessibility: focus styles */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>:focus-visible {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>outline: 2px dashed var(--rose-500);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>outline-offset: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Layout wrappers */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>header, main, footer {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max-width: 720px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text-align: centre;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding-top: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Cards */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: var(--radius-card);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box-shadow: var(--shadow-card);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-bottom: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Buttons */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.btn {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 0.75rem 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 9999px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transition: background 0.3s ease, transform 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.btn-primary {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: var(--rose-500);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>colour: var(--white);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.btn-primary:hover,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.btn-primary:focus-visible {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: var(--rose-400);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.btn-ghost {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>colour: var(--rose-500);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border: 2px solid var(--rose-500);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.btn-ghost:hover,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.btn-ghost:focus-visible {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: var(--pink-100);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.btn:disabled {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>opacity: 0.5;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cursor: not-allowed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Forms */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>form {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>gap: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>label {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-weight: 500;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-bottom: 0.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input[type="text"],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input[type="email"],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input[type="tel"],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>select,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>textarea {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border: 1px solid var(--pink-200);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 0.375rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 0.95rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-family: var(--font-body);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input[type="text"]:focus,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input[type="email"]:focus,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input[type="tel"]:focus,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>select:focus,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>textarea:focus {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-colour: var(--rose-400);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>small.error {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>colour: var(--rose-500);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Honeypot field hidden off screen */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.honeypot {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>left: -10000px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>top: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>height: 1px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Sparkle animation: subtle shimmering background overlay */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.sparkle-wrapper {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>z-index: -1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.sparkle {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>height: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: var(--rose-400);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box-shadow: 0 0 4px 2px var(--rose-400);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>animation: sparkle 4s infinite ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>@keyframes sparkle {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>0% { opacity: 0; transform: translateY(0) scale(0.5); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>50% { opacity: 0.8; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>100% { opacity: 0; transform: translateY(-20vh) scale(1); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>@media (prefers-reduced-motion: reduce) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sparkle { animation: none; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Success card confetti: simple expanding circle behind success text */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.confetti {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>top: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>left: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>height: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: radial-gradient(circle, var(--rose-500) 0%, transparent 60%);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transform: translate(-50%, -50%);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.celebrate .confetti {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>animation: pop 0.8s forwards;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>@keyframes pop {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>0% { width: 0; height: 0; opacity: 0.6; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>100% { width: 200%; height: 200%; opacity: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>@media (prefers-reduced-motion: reduce) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.celebrate .confetti { animation: none; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Decorative sparkle background (only visible when animation allowed) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="sparkle-wrapper" aria-hidden="true"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1 id="hero-title"&gt;You’re Invited!&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p id="hero-subtitle"&gt;Let’s celebrate together in a world of pink and fairy dust.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn btn-primary" id="rsvp-scroll"&gt;RSVP Now&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Event details --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;section class="card" id="event-details"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 id="event-title"&gt;Birthday Party&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="event-date"&gt;Date &amp;amp; Time&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="event-location"&gt;Venue &amp;amp; Address&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="event-notes" class="notes"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="map-link"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- RSVP form --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;section class="card" id="rsvp-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;RSVP&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;form id="rsvp-form" novalidate&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="name"&gt;Name&lt;span aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="name" name="name" required aria-required="true"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;small class="error" id="name-error" aria-live="polite"&gt;&lt;/small&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="email"&gt;Email&lt;span aria-hidden="true"&gt;*&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="email" id="email" name="email" required aria-required="true"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;small class="error" id="email-error" aria-live="polite"&gt;&lt;/small&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="phone"&gt;Phone&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="tel" id="phone" name="phone" pattern="[0-9\-+()\\s]*" placeholder="Optional"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;small class="error" id="phone-error" aria-live="polite"&gt;&lt;/small&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="guests"&gt;Number of guests&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="guests" name="guests"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="1"&gt;1&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="2"&gt;2&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="3"&gt;3&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="4"&gt;4&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="5"&gt;5+&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;fieldset&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;legend&gt;Will you attend?&lt;span aria-hidden="true"&gt;*&lt;/span&gt;&lt;/legend&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label&gt;&lt;input type="radio" name="attendance" value="Yes" required&gt; Yes&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label&gt;&lt;input type="radio" name="attendance" value="No" required&gt; No&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/fieldset&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;small class="error" id="attendance-error" aria-live="polite"&gt;&lt;/small&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="message"&gt;Message&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;textarea id="message" name="message" rows="3" placeholder="Optional"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Honeypot field: leave blank --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="honeypot"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="middlename"&gt;Middle Name&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="middlename" name="middlename" autocomplete="off"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="form-status" aria-live="polite" style="min-height: 1.2rem;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="submit" class="btn btn-primary" id="submit-btn"&gt;Submit RSVP&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Success message; hidden by default --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;section class="card" id="success-card" hidden&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="confetti"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Thank you!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="success-message"&gt;Your RSVP has been received. We can’t wait to celebrate with you.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="calendar-buttons" style="display: flex; gap: 1rem; flex-wrap: wrap;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-primary" id="google-cal-btn"&gt;Add to Google Calendar&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-ghost" id="apple-cal-btn"&gt;Add to Apple Calendar (.ics)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer style="text-align: centre; padding-bottom: 2rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p id="footer-note"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Inline script handling configuration, formatting, form logic and calendar integrations --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/*</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Configuration object.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>---------------------------------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Edit the properties below to customise the invitation. The date and</p>
+<p class="p1"><span class="Apple-converted-space">        </span>times should be in ISO format without seconds. The timeZone field</p>
+<p class="p1"><span class="Apple-converted-space">        </span>accepts IANA zone identifiers such as "Asia/Dubai".</p>
+<p class="p1"><span class="Apple-converted-space">      </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const CONFIG = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>celebrantName: 'Maya', // EDIT HERE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>celebrantAge: 7,<span class="Apple-converted-space">        </span>// EDIT HERE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>eventTitle: 'Maya\\'s 7th Birthday', // EDIT HERE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>eventDate: '2025-09-05', // YYYY-MM-DD (EDIT HERE)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>startTime: '17:00',<span class="Apple-converted-space">      </span>// HH:MM 24‑hr (EDIT HERE)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>endTime: '19:30',<span class="Apple-converted-space">        </span>// HH:MM 24‑hr (EDIT HERE)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>timeZone: 'Asia/Dubai',<span class="Apple-converted-space">  </span>// IANA time zone (EDIT HERE)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>venueName: 'Blossom Garden', // EDIT HERE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>venueAddressLine: '123 Fairy Lane', // EDIT HERE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cityRegion: 'Warisan, Dubai', // EDIT HERE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>mapsUrl: 'https://www.google.com/maps/search/?api=1&amp;query=Blossom+Garden+Warisan+Dubai', // EDIT HERE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>detailsUrl: 'https://example.com/invitation', // EDIT HERE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>notes: 'Optional: Wear your prettiest fairy wings! Gifts are welcome but not necessary.', // EDIT HERE</p>
+<p class="p1"><span class="Apple-converted-space">        </span>hostContactName: 'Aisha (Maya\\'s mum)' // EDIT HERE</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Helpers for date formatting and calendar link generation */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function formatEventDate(config) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Create Date objects using the event date and times. They are</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// interpreted as local times in the browser. We use Intl.DateTimeFormat</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// with a provided time zone for human‑readable output.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const start = new Date(`${config.eventDate}T${config.startTime}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const end = new Date(`${config.eventDate}T${config.endTime}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dateFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeZone: config.timeZone });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const timeFormatter = new Intl.DateTimeFormat(undefined, { timeStyle: 'short', timeZone: config.timeZone });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dateString = dateFormatter.format(start);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const startTimeString = timeFormatter.format(start);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const endTimeString = timeFormatter.format(end);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `${dateString} · ${startTimeString} – ${endTimeString} (${config.timeZone})`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function buildGoogleCalUrl(cfg) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Format start and end times as YYYYMMDDTHHMMSS (local); no Z. This</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// avoids time zone offsets because Google uses the ctz parameter.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const startLocal = cfg.eventDate.replace(/-/g, '') + 'T' + cfg.startTime.replace(/:/g, '') + '00';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const endLocal = cfg.eventDate.replace(/-/g, '') + 'T' + cfg.endTime.replace(/:/g, '') + '00';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const details = `Join us to celebrate ${cfg.celebrantName} turning ${cfg.celebrantAge}! ${cfg.notes || ''} For details, visit ${cfg.detailsUrl}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const location = `${cfg.venueName}, ${cfg.venueAddressLine}, ${cfg.cityRegion}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const url = new URL('https://calendar.google.com/calendar/render');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>url.searchParams.set('action', 'TEMPLATE');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>url.searchParams.set('text', cfg.eventTitle);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>url.searchParams.set('dates', `${startLocal}/${endLocal}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>url.searchParams.set('details', details);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>url.searchParams.set('location', location);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>url.searchParams.set('ctz', cfg.timeZone);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return url.toString();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function escapeICS(text) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return text.replace(/,/g, '\\\\,').replace(/;/g, '\\\\;').replace(/\\n/g, '\\\\n');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function toUtcString(date) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Convert a local Date to an RFC5545 UTC string (YYYYMMDDTHHMMSSZ)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const iso = date.toISOString();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return iso.replace(/[-:]/g, '').replace(/\\.\\d{3}Z/, 'Z');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function buildICS(cfg) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const start = new Date(`${cfg.eventDate}T${cfg.startTime}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const end = new Date(`${cfg.eventDate}T${cfg.endTime}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const uid = `uid-${Date.now()}@invite.local`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dtstamp = toUtcString(new Date());</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dtstart = toUtcString(start);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dtend = toUtcString(end);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const summary = escapeICS(cfg.eventTitle);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const location = escapeICS(`${cfg.venueName}, ${cfg.venueAddressLine}, ${cfg.cityRegion}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const description = escapeICS((cfg.notes ? cfg.notes + '\\n' : '') + cfg.detailsUrl);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const url = escapeICS(cfg.detailsUrl);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const lines = [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'BEGIN:VCALENDAR',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'VERSION:2.0',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'PRODID:-//Birthday Invitation//EN',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'CALSCALE:GREGORIAN',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'METHOD:PUBLISH',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'BEGIN:VEVENT',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`UID:${uid}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`DTSTAMP:${dtstamp}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`DTSTART:${dtstart}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`DTEND:${dtend}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`SUMMARY:${summary}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`LOCATION:${location}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`DESCRIPTION:${description}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`URL:${url}`,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'END:VEVENT',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'END:VCALENDAR'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const icsContent = lines.join('\\r\\n');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* DOM updates */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function populateContent() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.title = `${CONFIG.eventTitle}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Update meta tags for SEO and sharing</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const desc = `Join us to celebrate ${CONFIG.celebrantName}'s ${CONFIG.celebrantAge}th birthday party at ${CONFIG.venueName} on ${formatEventDate(CONFIG)}.`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ogTitle = `${CONFIG.eventTitle}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ogUrl = CONFIG.detailsUrl || window.location.href;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Create a simple SVG for social preview: pastel background and friendly text</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const svgString = `&lt;svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'&gt;&lt;rect width='1200' height='630' fill='#fdeef4'/&gt;&lt;text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='#b83280' font-family='Playfair Display' font-size='64'&gt;You're Invited!&lt;/text&gt;&lt;/svg&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ogImage = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgString)));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Set meta tags</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setMeta(selector, value, attr='content') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const el = document.querySelector(selector);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (el) el.setAttribute(attr, value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setMeta('meta[name="description"]', desc);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setMeta('meta[property="og:title"]', ogTitle);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setMeta('meta[property="og:description"]', desc);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setMeta('meta[property="og:url"]', ogUrl);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setMeta('meta[property="og:image"]', ogImage);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setMeta('meta[name="twitter:title"]', ogTitle);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setMeta('meta[name="twitter:description"]', desc);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setMeta('meta[name="twitter:image"]', ogImage);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Populate hero and details</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('hero-title').textContent = `${CONFIG.celebrantName}'s ${CONFIG.celebrantAge}th Birthday`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('hero-subtitle').textContent = `You're invited to celebrate with us!`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('event-title').textContent = CONFIG.eventTitle;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('event-date').textContent = formatEventDate(CONFIG);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('event-location').textContent = `${CONFIG.venueName}, ${CONFIG.venueAddressLine}, ${CONFIG.cityRegion}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (CONFIG.notes) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>document.getElementById('event-notes').textContent = CONFIG.notes;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Map link</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const mapLinkEl = document.getElementById('map-link');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (CONFIG.mapsUrl) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const a = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>a.href = CONFIG.mapsUrl;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>a.target = '_blank';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>a.rel = 'noopener';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>a.textContent = 'View map';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mapLinkEl.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mapLinkEl.appendChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Footer note</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('footer-note').textContent = `With love, ${CONFIG.hostContactName}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Add sparkles to the background container if animations are allowed</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!prefersReducedMotion) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const sparkleWrapper = document.querySelector('.sparkle-wrapper');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>for (let i = 0; i &lt; 40; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sp = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sp.className = 'sparkle';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sp.style.top = Math.random() * 100 + '%';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sp.style.left = Math.random() * 100 + '%';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sp.style.animationDelay = (Math.random() * 4) + 's';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sp.style.opacity = Math.random() * 0.8;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sparkleWrapper.appendChild(sp);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Form handling */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function validateForm(form) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let valid = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Name validation</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const name = form.name.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const nameError = document.getElementById('name-error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!name) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>nameError.textContent = 'Please enter your name.';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>valid = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>nameError.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Email validation (basic pattern)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const email = form.email.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const emailError = document.getElementById('email-error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!email) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>emailError.textContent = 'Please enter your email address.';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>valid = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (!emailPattern.test(email)) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>emailError.textContent = 'Please enter a valid email address.';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>valid = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>emailError.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Phone pattern (optional), ensure pattern matches allowed characters</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const phone = form.phone.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const phoneError = document.getElementById('phone-error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (phone &amp;&amp; !/^[0-9\\-+()\\s]{3,}$/.test(phone)) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>phoneError.textContent = 'Please enter a valid phone number.';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>valid = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>phoneError.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Attendance radio validation</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const attendanceChecked = form.querySelector('input[name="attendance"]:checked');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const attendanceError = document.getElementById('attendance-error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!attendanceChecked) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>attendanceError.textContent = 'Please let us know if you will attend.';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>valid = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>attendanceError.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return valid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function handleSubmit(event) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>event.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const form = event.target;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const statusEl = document.getElementById('form-status');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (form.middlename.value) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// Honeypot is filled; treat as spam and silently return</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!validateForm(form)) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>statusEl.textContent = 'Please correct the highlighted fields.';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Simulate submission</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const submitBtn = document.getElementById('submit-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>submitBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>statusEl.textContent = 'Submitting...';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// OPTIONAL: To submit to your own endpoint, uncomment below and replace</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// "https://example.com/submit" with your form handler URL. Ensure the</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// field names match your backend expectations. Remove the setTimeout</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// when using actual network call.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/*</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fetch('https://example.com/submit', {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>headers: { 'Content-Type': 'application/json' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>body: JSON.stringify({</p>
+<p class="p1"><span class="Apple-converted-space">            </span>name: form.name.value,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>email: form.email.value,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>phone: form.phone.value,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>guests: form.guests.value,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>attendance: form.querySelector('input[name="attendance"]:checked').value,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>message: form.message.value</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).then(res =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (!res.ok) throw new Error('Network error');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return res.json();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).then(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>onRSVPSuccess();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).catch(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>statusEl.textContent = 'Oops! Something went wrong. Please try again later.';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>submitBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>onRSVPSuccess();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, 800);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function onRSVPSuccess() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Persist success flag</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try { localStorage.setItem('rsvped', 'true'); } catch (e) {}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Hide form and show success card</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('rsvp-card').hidden = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const successCard = document.getElementById('success-card');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>successCard.hidden = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Trigger celebration animation</p>
+<p class="p1"><span class="Apple-converted-space">        </span>successCard.classList.add('celebrate');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Focus the success message for screen readers</p>
+<p class="p1"><span class="Apple-converted-space">        </span>successCard.focus();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Calendar buttons */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function setupCalendarButtons() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const googleBtn = document.getElementById('google-cal-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>googleBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const url = buildGoogleCalUrl(CONFIG);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>window.open(url, '_blank', 'noopener');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const appleBtn = document.getElementById('apple-cal-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>appleBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const blob = buildICS(CONFIG);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const a = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>a.download = 'invite.ics';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>document.body.appendChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.body.removeChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}, 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Scroll to form when clicking hero CTA */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function setupScroll() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const btn = document.getElementById('rsvp-scroll');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const formCard = document.getElementById('rsvp-card');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>formCard.scrollIntoView({ behaviour: 'smooth' });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Check localStorage to keep success state on reload */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function checkStoredState() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (localStorage.getItem('rsvped') === 'true') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('rsvp-card').hidden = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('success-card').hidden = false;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (e) {}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* Initialise page after DOM is ready */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>populateContent();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setupScroll();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setupCalendarButtons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>checkStoredState();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const form = document.getElementById('rsvp-form');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>form.addEventListener('submit', handleSubmit);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Testing notes: After editing CONFIG, open invite.html in a browser.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>1. Submit the RSVP form and verify that the success message appears and</p>
+<p class="p1"><span class="Apple-converted-space">       </span>stays after reloading the page (localStorage stores the state).</p>
+<p class="p1"><span class="Apple-converted-space">    </span>2. Click “Add to Google Calendar” and ensure the event details are</p>
+<p class="p1"><span class="Apple-converted-space">       </span>prefilled correctly with your timezone. The dates param should</p>
+<p class="p1"><span class="Apple-converted-space">       </span>reflect local times and include the ctz parameter.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>3. Click “Add to Apple Calendar (.ics)” on desktop and iPhone. The</p>
+<p class="p1"><span class="Apple-converted-space">       </span>downloaded .ics file should import into Apple Calendar, Outlook and</p>
+<p class="p1"><span class="Apple-converted-space">       </span>other clients. DTSTART/DTEND must appear in UTC (Z) in the file.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>4. Enable “Reduce Motion” on your device and reload. The sparkle and</p>
+<p class="p1"><span class="Apple-converted-space">       </span>confetti animations should not run.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>5. Use keyboard navigation to move through the form and buttons; focus</p>
+<p class="p1"><span class="Apple-converted-space">       </span>outlines should be visible and controls labelled. Ensure the</p>
+<p class="p1"><span class="Apple-converted-space">       </span>aria-live region announces validation messages.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
